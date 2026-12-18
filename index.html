@@ -14,16 +14,45 @@
       --gold: #eab308;
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --border: rgba(56, 189, 248, 0.22);
+      --border: rgba(56, 189, 248, 0.24);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: 'Cairo', sans-serif; }
     body {
-      background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 105px;
+      background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 108px;
       background-image:
         radial-gradient(circle at 15% 12%, rgba(16, 185, 129, 0.16), transparent 38%),
         radial-gradient(circle at 88% 78%, rgba(56, 189, 248, 0.16), transparent 42%);
     }
     .app { max-width: 480px; margin: 0 auto; padding: 16px; }
+
+    /* مؤثرات واضحة لكل زر */
+    button, .sug-card, .calc-card, .tool-card, .story {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.18s ease, border-color 0.2s ease;
+    }
+    button::after, .calc-card::after, .tool-card::after, .sug-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.34) 0%, transparent 65%);
+      opacity: 0;
+      transform: scale(0.4);
+      transition: opacity 0.28s ease, transform 0.35s ease;
+      pointer-events: none;
+    }
+    button:hover, .calc-card:hover, .tool-card:hover, .sug-card:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.28);
+    }
+    button:active, .calc-card:active, .tool-card:active, .sug-card:active {
+      transform: scale(0.94) translateY(2px);
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.45);
+    }
+    button:active::after, .calc-card:active::after, .tool-card:active::after, .sug-card:active::after {
+      opacity: 1;
+      transform: scale(1.4);
+    }
 
     /* Header */
     .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
@@ -61,12 +90,27 @@
       background: linear-gradient(145deg, #0f2942, #091524); border: 1px solid rgba(56, 189, 248, 0.45);
       border-radius: 22px; padding: 20px 12px; text-align: center; cursor: pointer; min-height: 168px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      box-shadow: 0 12px 26px rgba(2, 132, 199, 0.22); transition: transform 0.15s;
+      box-shadow: 0 12px 26px rgba(2, 132, 199, 0.22);
     }
-    .calc-card:active { transform: scale(0.95); }
     .calc-card .icon { font-size: 44px; margin-bottom: 8px; }
     .calc-card span { font-size: 11px; color: #34d399; font-weight: 700; margin-top: 3px; }
-    .empty-card { border: 1.5px dashed rgba(148,163,184,0.18); border-radius: 22px; min-height: 168px; background: rgba(255,255,255,0.02); }
+
+    /* خانة D: قائمة المسطرة ثلاثية الأبعاد + الضرب والزائد */
+    .tool-card {
+      background: linear-gradient(145deg, #0c2d2a, #0a1728);
+      border: 1px solid rgba(16, 185, 129, 0.48);
+      border-radius: 22px; padding: 14px 10px; min-height: 168px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+      box-shadow: 0 12px 26px rgba(16, 185, 129, 0.16);
+    }
+    .tool-mini-btn {
+      width: 100%; border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 14px;
+      padding: 12px 8px; background: rgba(16, 25, 41, 0.92); color: #f8fafc;
+      font-size: 12px; font-weight: 800; cursor: pointer; text-align: center;
+      box-shadow: 0 4px 0 rgba(2, 6, 23, 0.85);
+    }
+    .tool-mini-btn.emerald-edge { border-right: 3px solid var(--emerald); }
+    .tool-mini-btn.gold-edge { border-right: 3px solid var(--gold); }
 
     /* Views */
     .view { display: none; }
@@ -74,6 +118,7 @@
     .back-btn {
       background: var(--card); color: #fff; border: 1px solid var(--border);
       padding: 8px 14px; border-radius: 10px; font-weight: 700; cursor: pointer; margin-bottom: 14px;
+      box-shadow: 0 3px 0 #050811;
     }
 
     /* CASIO fx-991ES PLUS 2nd Edition */
@@ -121,23 +166,82 @@
       background: #1f232b; color: #f8fafc; border: 1px solid #3a3f4a; border-radius: 5px;
       padding: 6px 1px; font-size: 10px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 0 #090a0d;
     }
-    .s-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #090a0d; }
     .main-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 7px; }
     .m-btn {
       background: #6c737f; color: #ffffff; border: none; border-radius: 6px;
       padding: 10px 2px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 3px 0 #262930;
     }
-    .m-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #262930; }
     .m-btn.green { background: #8dc63f; color: #0f172a; font-size: 13px; font-weight: 900; box-shadow: 0 3px 0 #4d721f; }
     .m-btn.op { background: #59606b; font-size: 16px; }
     .m-btn.sm { font-size: 12px; }
 
-    /* Panels & Profile */
+    /* Panels & 3D Ruler */
     .panel { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 18px; margin-bottom: 14px; }
     .inp { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: #070c14; color: #fff; margin: 8px 0 10px; font-size: 14px; }
-    .act { width: 100%; padding: 11px; border-radius: 12px; border: none; font-weight: 800; font-size: 14px; cursor: pointer; margin-bottom: 8px; }
+    .act { width: 100%; padding: 11px; border-radius: 12px; border: none; font-weight: 800; font-size: 14px; cursor: pointer; margin-bottom: 8px; box-shadow: 0 4px 0 rgba(2,6,23,0.8); }
     .act.emerald { background: linear-gradient(90deg, #10b981, #0284c7); color: #fff; }
     .act.dark { background: rgba(255,255,255,0.08); color: #fff; }
+
+    .ruler-stage {
+      perspective: 900px;
+      height: 250px;
+      border-radius: 16px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background:
+        linear-gradient(to right, rgba(56,189,248,0.12) 1px, transparent 1px) 0 0 / 24px 24px,
+        linear-gradient(to bottom, rgba(56,189,248,0.12) 1px, transparent 1px) 0 0 / 24px 24px,
+        #060b14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .ruler-3d {
+      width: 240px;
+      height: 82px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(16,185,129,0.28), rgba(56,189,248,0.24));
+      border: 2px solid var(--electric);
+      box-shadow: 0 18px 36px rgba(0,0,0,0.6), inset 0 0 18px rgba(56,189,248,0.25);
+      transform-style: preserve-3d;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 8px;
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .ticks {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 26px;
+      background: repeating-linear-gradient(
+        to right,
+        #f8fafc 0px,
+        #f8fafc 1.5px,
+        transparent 1.5px,
+        transparent 12px
+      );
+      opacity: 0.85;
+    }
+    .ctrl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .ctrl-box label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .ctrl-box input[type="range"] { width: 100%; accent-color: var(--emerald); }
+
+    .op-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .op-pill {
+      padding: 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: #09111f; color: #cbd5e1; font-size: 15px; font-weight: 900; cursor: pointer;
+    }
+    .op-pill.active {
+      background: linear-gradient(90deg, #10b981, #0284c7); color: #fff; border-color: transparent;
+    }
+    .math-out {
+      background: #060b14; border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px; text-align: center; font-size: 26px; font-weight: 900; color: var(--electric); margin-bottom: 12px;
+    }
 
     .note-row {
       background: #09111f; border: 1px solid var(--border); border-radius: 10px;
@@ -199,7 +303,12 @@
           <h4>محاكي آلة حاسبة</h4>
           <span>FX-991ES PLUS</span>
         </div>
-        <div class="empty-card"></div>
+
+        <!-- بجانب الآلة: قائمة المسطرة 3D + قائمة الضرب والزائد -->
+        <div class="tool-card">
+          <button class="tool-mini-btn emerald-edge" onclick="go('v-ruler')">📐 مسطرة ثلاثية الأبعاد</button>
+          <button class="tool-mini-btn gold-edge" onclick="go('v-muladd')">✖️➕ الضرب والزائد</button>
+        </div>
       </div>
 
       <div class="site-footer">
@@ -218,6 +327,63 @@
     <div id="v-calc" class="view">
       <button class="back-btn" onclick="go('v-home')">← رجوع للرئيسية</button>
       <div id="casio-mount"></div>
+    </div>
+
+    <!-- صفحة المسطرة ثلاثية الأبعاد (للكمبيوتر واللابتوب + تنزيل كملف) -->
+    <div id="v-ruler" class="view">
+      <button class="back-btn" onclick="go('v-home')">← رجوع للرئيسية</button>
+      <div class="panel">
+        <h3 style="margin-bottom:6px;">مسطرة ثلاثية الأبعاد لقياس الشاشة</h3>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">تحكم بالزوايا والتكبير والمعايرة لقياس الأعداد على شاشة الكمبيوتر أو اللابتوب.</p>
+
+        <div class="ruler-stage">
+          <div class="ruler-3d" id="ruler-3d">
+            <div class="ticks" id="ruler-ticks"></div>
+            <span id="ruler-readout">الطول: 240px | 6.35cm</span>
+          </div>
+        </div>
+
+        <div class="ctrl-grid">
+          <div class="ctrl-box">
+            <label>دوران X: <span id="rx-val">18°</span></label>
+            <input type="range" id="rx" min="-60" max="60" value="18" oninput="updateRuler()" />
+          </div>
+          <div class="ctrl-box">
+            <label>دوران Y: <span id="ry-val">-22°</span></label>
+            <input type="range" id="ry" min="-60" max="60" value="-22" oninput="updateRuler()" />
+          </div>
+          <div class="ctrl-box">
+            <label>طول المسطرة (px): <span id="len-val">240</span></label>
+            <input type="range" id="rlen" min="120" max="420" value="240" oninput="updateRuler()" />
+          </div>
+          <div class="ctrl-box">
+            <label>معايرة PPI: <span id="ppi-val">96</span></label>
+            <input type="range" id="rppi" min="72" max="160" value="96" oninput="updateRuler()" />
+          </div>
+        </div>
+
+        <button class="act dark" onclick="resetRuler()">إعادة ضبط المسطرة</button>
+        <button class="act emerald" onclick="downloadRulerFile()">تنزيل المسطرة كملف (PC / Laptop)</button>
+      </div>
+    </div>
+
+    <!-- صفحة الضرب والزائد -->
+    <div id="v-muladd" class="view">
+      <button class="back-btn" onclick="go('v-home')">← رجوع للرئيسية</button>
+      <div class="panel">
+        <h3 style="margin-bottom:10px;">قائمة الضرب والزائد</h3>
+
+        <div class="op-switch">
+          <button class="op-pill active" id="pill-mul" onclick="setMathOp('mul')">✖️ الضرب</button>
+          <button class="op-pill" id="pill-add" onclick="setMathOp('add')">➕ الزائد</button>
+        </div>
+
+        <input id="m-a" class="inp" type="number" step="any" placeholder="العدد الأول" oninput="calcPair()" />
+        <input id="m-b" class="inp" type="number" step="any" placeholder="العدد الثاني" oninput="calcPair()" />
+
+        <div class="math-out" id="pair-out">0</div>
+        <button class="act dark" onclick="clearPair()">تصفير</button>
+      </div>
     </div>
 
     <!-- الملف الشخصي والملاحظات -->
@@ -313,6 +479,66 @@
       var arr = loadNotes(); arr.splice(i, 1); saveNotes(arr); renderNotes();
     }
 
+    /* 3D Ruler Controls + Export */
+    function updateRuler() {
+      var rx = Number(document.getElementById('rx').value);
+      var ry = Number(document.getElementById('ry').value);
+      var len = Number(document.getElementById('rlen').value);
+      var ppi = Number(document.getElementById('rppi').value);
+      var cm = (len / ppi) * 2.54;
+
+      document.getElementById('rx-val').textContent = rx + '°';
+      document.getElementById('ry-val').textContent = ry + '°';
+      document.getElementById('len-val').textContent = len;
+      document.getElementById('ppi-val').textContent = ppi;
+
+      var el = document.getElementById('ruler-3d');
+      el.style.width = len + 'px';
+      el.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+      document.getElementById('ruler-readout').textContent = 'الطول: ' + len + 'px | ' + cm.toFixed(2) + 'cm';
+    }
+    function resetRuler() {
+      document.getElementById('rx').value = 18;
+      document.getElementById('ry').value = -22;
+      document.getElementById('rlen').value = 240;
+      document.getElementById('rppi').value = 96;
+      updateRuler();
+    }
+    function downloadRulerFile() {
+      var rx = document.getElementById('rx').value;
+      var ry = document.getElementById('ry').value;
+      var len = document.getElementById('rlen').value;
+      var ppi = document.getElementById('rppi').value;
+      var fileHtml = '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>مسطرة ثلاثية الأبعاد</title><style>body{margin:0;background:#070c14;color:#f1f5f9;font-family:Arial;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:16px}.stage{perspective:900px;width:90vw;max-width:680px;height:280px;border:1px solid #38bdf8;border-radius:16px;display:flex;align-items:center;justify-content:center;background:#060b14;overflow:hidden}.ruler{height:90px;border-radius:12px;background:linear-gradient(135deg,rgba(16,185,129,.3),rgba(56,189,248,.28));border:2px solid #38bdf8;display:flex;align-items:flex-end;padding:10px;font-weight:bold;position:relative}.ticks{position:absolute;top:0;left:0;right:0;height:28px;background:repeating-linear-gradient(to right,#fff 0,#fff 2px,transparent 2px,transparent 12px)}.controls{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}</style></head><body><h3>مسطرة ثلاثية الأبعاد لقياس الشاشة</h3><div class="stage"><div class="ruler" id="r"></div></div><div class="controls"><label>X <input id="x" type="range" min="-60" max="60" value="' + rx + '"></label><label>Y <input id="y" type="range" min="-60" max="60" value="' + ry + '"></label><label>PX <input id="l" type="range" min="120" max="540" value="' + len + '"></label><label>PPI <input id="p" type="range" min="72" max="160" value="' + ppi + '"></label></div><script>const r=document.getElementById("r"),x=document.getElementById("x"),y=document.getElementById("y"),l=document.getElementById("l"),p=document.getElementById("p");function draw(){const cm=(+l.value/+p.value)*2.54;r.style.width=l.value+"px";r.style.transform=`rotateX(${x.value}deg) rotateY(${y.value}deg)`;r.innerHTML=`<div class="ticks"></div><span>${l.value}px | ${cm.toFixed(2)}cm</span>`}[x,y,l,p].forEach(i=>i.oninput=draw);draw();<\/script></body></html>';
+      var blob = new Blob([fileHtml], { type: 'text/html;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = '3D-Ruler-Screen.html';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    }
+
+    /* الضرب والزائد */
+    var mathOp = 'mul';
+    function setMathOp(op) {
+      mathOp = op;
+      document.getElementById('pill-mul').classList.toggle('active', op === 'mul');
+      document.getElementById('pill-add').classList.toggle('active', op === 'add');
+      calcPair();
+    }
+    function calcPair() {
+      var a = Number(document.getElementById('m-a').value || 0);
+      var b = Number(document.getElementById('m-b').value || 0);
+      var out = mathOp === 'mul' ? (a * b) : (a + b);
+      document.getElementById('pair-out').textContent = Number.isFinite(out) ? out : 'Error';
+    }
+    function clearPair() {
+      document.getElementById('m-a').value = '';
+      document.getElementById('m-b').value = '';
+      document.getElementById('pair-out').textContent = '0';
+    }
+
+    /* CASIO FX-991ES PLUS */
     var CASIO_HTML = ''
       + '<div class="casio-body">'
       + '  <div class="casio-header">'
@@ -469,6 +695,7 @@
     try { var sn = localStorage.getItem('u_name'); if (sn) document.getElementById('welcome').textContent = 'أهلاً يا ' + sn; } catch (e) {}
     renderNotes();
     stat();
+    updateRuler();
   </script>
 </body>
 </html>
