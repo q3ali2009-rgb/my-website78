@@ -1,1 +1,769 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>محاكي الآلة الحاسبة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #151a25;
+      --card-hover: #1c2333;
+      --accent-purple: #8b5cf6;
+      --accent-blue: #3b82f6;
+      --accent-cyan: #06b6d4;
+      --accent-pink: #ec4899;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 90px;
+      background-image: 
+        radial-gradient(circle at 10% 10%, rgba(139, 92, 246, 0.12), transparent 35%),
+        radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.10), transparent 35%);
+    }
+
+    .app-container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #fff, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .top-icons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .streak {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+    }
+
+    /* Section A: Stories */
+    .stories-row {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding: 6px 2px 18px;
+      scrollbar-width: none;
+    }
+    .stories-row::-webkit-scrollbar { display: none; }
+
+    .story-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .story-item:active { transform: scale(0.92); }
+
+    .story-ring {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(45deg, #3b82f6, #8b5cf6, #ec4899, #06b6d4);
+      background-size: 300% 300%;
+      animation: gradientSpin 4s ease infinite;
+      box-shadow: 0 0 18px rgba(139, 92, 246, 0.4);
+    }
+    @keyframes gradientSpin {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .story-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      border: 3px solid var(--bg);
+    }
+    .story-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Section Title */
+    .section-title {
+      font-size: 18px;
+      font-weight: 900;
+      margin: 12px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Upcoming Events / Suggestion Card */
+    .suggestion-card {
+      background: linear-gradient(135deg, #171e2e 0%, #1e1b4b 100%);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      border-right: 4px solid var(--accent-cyan);
+      border-radius: 16px;
+      padding: 18px 20px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-bottom: 24px;
+    }
+    .suggestion-card:hover {
+      box-shadow: 0 8px 25px rgba(6, 182, 212, 0.2);
+      transform: translateY(-2px);
+    }
+    .suggestion-card:active { transform: scale(0.98); }
+    .suggestion-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+    .suggestion-card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .pulse-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--accent-cyan);
+      border-radius: 50%;
+      margin-left: 6px;
+      box-shadow: 0 0 10px var(--accent-cyan);
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.4); }
+    }
+
+    /* Grid for C and D */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    /* Card C: Calculator */
+    .calc-card {
+      background: linear-gradient(145deg, #4c1d95 0%, #2e1065 55%, #0f172a 100%);
+      border: 1px solid rgba(167, 139, 250, 0.4);
+      border-radius: 22px;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      min-height: 175px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s;
+      box-shadow: 0 10px 25px rgba(109, 40, 217, 0.25);
+    }
+    .calc-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .calc-card:hover::after { opacity: 1; }
+    .calc-card:active { transform: scale(0.94); }
+
+    .calc-icon-box {
+      font-size: 46px;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4));
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .calc-card h4 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .calc-card span {
+      font-size: 11px;
+      color: #c4b5fd;
+      margin-top: 4px;
+    }
+
+    /* Card D: Empty Slot */
+    .empty-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1.5px dashed rgba(255, 255, 255, 0.08);
+      border-radius: 22px;
+      min-height: 175px;
+    }
+
+    /* Views (SPA) */
+    .view {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+    .view.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Back Button */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card);
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 18px;
+      transition: background 0.2s;
+    }
+    .back-btn:active { background: var(--card-hover); transform: scale(0.96); }
+
+    /* Empty Story Page */
+    .blank-page {
+      min-height: 60vh;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Casio ClassWiz Modern Emulator */
+    .casio-body {
+      background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
+      border-radius: 28px;
+      padding: 20px 16px 24px;
+      border: 2px solid #334155;
+      box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.8),
+        inset 0 1px 1px rgba(255, 255, 255, 0.15);
+      direction: ltr;
+    }
+    .casio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+    .casio-brand {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #e2e8f0;
+    }
+    .casio-model {
+      font-size: 11px;
+      font-weight: 700;
+      color: #38bdf8;
+      letter-spacing: 0.5px;
+      text-align: right;
+    }
+    .solar-panel {
+      width: 72px;
+      height: 22px;
+      background: linear-gradient(90deg, #1c1917 0%, #44403c 50%, #1c1917 100%);
+      border-radius: 4px;
+      border: 1px solid #57534e;
+      display: flex;
+      justify-content: space-evenly;
+      align-items: center;
+    }
+    .solar-line {
+      width: 1px;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* LCD Screen */
+    .casio-screen {
+      background: #cbd5c0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      border: 4px solid #020617;
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.25);
+      min-height: 105px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #0f172a;
+      font-family: 'Courier New', monospace;
+    }
+    .screen-status {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 900;
+      opacity: 0.75;
+    }
+    .screen-expr {
+      font-size: 18px;
+      min-height: 24px;
+      word-break: break-all;
+      font-weight: 700;
+    }
+    .screen-result {
+      font-size: 28px;
+      font-weight: 900;
+      text-align: right;
+      word-break: break-all;
+    }
+
+    /* Keys */
+    .sci-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .c-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 4px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #f8fafc;
+      background: #334155;
+      box-shadow: 0 4px 0 #0f172a;
+      transition: transform 0.08s, box-shadow 0.08s, filter 0.15s;
+    }
+    .c-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #0f172a;
+    }
+    .c-btn.sci {
+      background: #1e293b;
+      border: 1px solid #334155;
+      font-size: 12px;
+      padding: 10px 2px;
+      color: #cbd5e1;
+    }
+    .c-btn.num {
+      background: #475569;
+      font-size: 19px;
+      padding: 15px 4px;
+      border-radius: 12px;
+    }
+    .c-btn.op {
+      background: #3b82f6;
+      box-shadow: 0 4px 0 #1d4ed8;
+      font-size: 20px;
+    }
+    .c-btn.del {
+      background: #ef4444;
+      box-shadow: 0 4px 0 #b91c1c;
+      font-size: 15px;
+    }
+    .c-btn.eq {
+      background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+      box-shadow: 0 4px 0 #4c1d95;
+      font-size: 22px;
+    }
+
+    /* Email Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal-box {
+      background: #151a25;
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      border-radius: 22px;
+      padding: 26px 20px;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+      animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .email-pill {
+      background: #0b0e14;
+      border: 1px solid var(--accent-cyan);
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #38bdf8;
+      margin: 16px 0;
+      direction: ltr;
+      user-select: all;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .btn-primary, .btn-secondary {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, #8b5cf6, #3b82f6);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(15, 20, 30, 0.92);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 0;
+      z-index: 100;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 22px;
+      cursor: pointer;
+      transition: color 0.2s, transform 0.2s;
+    }
+    .nav-btn.active {
+      color: #3b82f6;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- ============ الصفحة الرئيسية ============ -->
+    <div id="home-view" class="view active">
+      
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <div class="logo">CALC</div>
+        <div class="top-icons">
+          <div class="streak">🔥 2026</div>
+        </div>
+      </div>
+
+      <!-- جهة A: ستوري طريقة الاستخدام -->
+      <div class="stories-row">
+        <div class="story-item" onclick="switchView('story-view')">
+          <div class="story-ring">
+            <div class="story-inner">📖</div>
+          </div>
+          <div class="story-label">طريقة الاستخدام</div>
+        </div>
+      </div>
+
+      <!-- مكان الفعاليات القادمة: اكتب اقتراحك -->
+      <div class="section-title">الفعاليات القادمة</div>
+      <div class="suggestion-card" onclick="openEmailModal()">
+        <h3><span class="pulse-dot"></span> اكتب اقتراحك</h3>
+        <p>اضغط هنا للتواصل معنا وإرسال فكرتك مباشرة</p>
+      </div>
+
+      <!-- مكان C و D -->
+      <div class="section-title">الأدوات</div>
+      <div class="cards-grid">
+        <!-- مكان C: محاكي آلة حاسبة -->
+        <div class="calc-card" onclick="switchView('calc-view')">
+          <div class="calc-icon-box">🧮</div>
+          <h4>محاكي آلة حاسبة</h4>
+          <span>CASIO الجديدة</span>
+        </div>
+
+        <!-- مكان D: فاضي -->
+        <div class="empty-card"></div>
+      </div>
+
+    </div>
+
+    <!-- ============ صفحة ستوري طريقة الاستخدام (فاضية) ============ -->
+    <div id="story-view" class="view">
+      <button class="back-btn" onclick="switchView('home-view')">← رجوع</button>
+      <div class="blank-page">
+        <!-- صفحة فاضية جاهزة لتعديلك مستقبلاً -->
+      </div>
+    </div>
+
+    <!-- ============ صفحة محاكي آلة حاسبة كاسيو الجديدة ============ -->
+    <div id="calc-view" class="view">
+      <button class="back-btn" onclick="switchView('home-view')">← رجوع للرئيسية</button>
+
+      <div class="casio-body">
+        <div class="casio-header">
+          <div>
+            <div class="casio-brand">CASIO</div>
+            <div class="casio-model">fx-991CW CLASSWIZ</div>
+          </div>
+          <div class="solar-panel">
+            <div class="solar-line"></div>
+            <div class="solar-line"></div>
+            <div class="solar-line"></div>
+          </div>
+        </div>
+
+        <div class="casio-screen">
+          <div class="screen-status">
+            <span>DEG &nbsp; MATH</span>
+            <span>fx-CW</span>
+          </div>
+          <div class="screen-expr" id="calc-expr"></div>
+          <div class="screen-result" id="calc-res">0</div>
+        </div>
+
+        <!-- Scientific Keys -->
+        <div class="sci-grid">
+          <button class="c-btn sci" onclick="appendCalc('Math.sin(degToRad(')">sin</button>
+          <button class="c-btn sci" onclick="appendCalc('Math.cos(degToRad(')">cos</button>
+          <button class="c-btn sci" onclick="appendCalc('Math.tan(degToRad(')">tan</button>
+          <button class="c-btn sci" onclick="appendCalc('(')">(</button>
+          <button class="c-btn sci" onclick="appendCalc(')')">)</button>
+
+          <button class="c-btn sci" onclick="appendCalc('Math.sqrt(')">√</button>
+          <button class="c-btn sci" onclick="appendCalc('**2')">x²</button>
+          <button class="c-btn sci" onclick="appendCalc('**')">xʸ</button>
+          <button class="c-btn sci" onclick="appendCalc('Math.log10(')">log</button>
+          <button class="c-btn sci" onclick="appendCalc('Math.PI')">π</button>
+        </div>
+
+        <!-- Main Number Keys -->
+        <div class="num-grid">
+          <button class="c-btn num" onclick="appendCalc('7')">7</button>
+          <button class="c-btn num" onclick="appendCalc('8')">8</button>
+          <button class="c-btn num" onclick="appendCalc('9')">9</button>
+          <button class="c-btn del" onclick="delCalc()">DEL</button>
+
+          <button class="c-btn num" onclick="appendCalc('4')">4</button>
+          <button class="c-btn num" onclick="appendCalc('5')">5</button>
+          <button class="c-btn num" onclick="appendCalc('6')">6</button>
+          <button class="c-btn op" onclick="appendCalc('*')">×</button>
+
+          <button class="c-btn num" onclick="appendCalc('1')">1</button>
+          <button class="c-btn num" onclick="appendCalc('2')">2</button>
+          <button class="c-btn num" onclick="appendCalc('3')">3</button>
+          <button class="c-btn op" onclick="appendCalc('/')">÷</button>
+
+          <button class="c-btn del" onclick="clearCalc()">AC</button>
+          <button class="c-btn num" onclick="appendCalc('0')">0</button>
+          <button class="c-btn num" onclick="appendCalc('.')">.</button>
+          <button class="c-btn op" onclick="appendCalc('-')">−</button>
+
+          <button class="c-btn op" style="grid-column: span 2;" onclick="appendCalc('+')">+</button>
+          <button class="c-btn eq" style="grid-column: span 2;" onclick="calculate()">=</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Email Modal -->
+  <div class="modal-overlay" id="email-modal" onclick="closeEmailModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3 style="font-size: 18px;">ارسل اقتراحك ✉️</h3>
+      <p style="font-size: 13px; color: var(--muted); margin-top: 6px;">تواصل معنا على الإيميل التالي:</p>
+      <div class="email-pill" id="email-text">beestingwow@gmail.com</div>
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="copyEmail()">نسخ الإيميل</button>
+        <a href="mailto:beestingwow@gmail.com" style="text-decoration:none; flex:1; display:flex;">
+          <button class="btn-secondary" style="width:100%;">فتح البريد</button>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <button class="nav-btn active" onclick="switchView('home-view')">🏠</button>
+    <button class="nav-btn" onclick="openEmailModal()">✉️</button>
+    <button class="nav-btn" onclick="switchView('calc-view')">🧮</button>
+  </div>
+
+  <script>
+    // Navigation between views
+    function switchView(viewId) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Email Modal
+    function openEmailModal() {
+      document.getElementById('email-modal').classList.add('show');
+    }
+    function closeEmailModal() {
+      document.getElementById('email-modal').classList.remove('show');
+    }
+    function copyEmail() {
+      navigator.clipboard.writeText('beestingwow@gmail.com');
+      const btn = document.querySelector('.btn-primary');
+      btn.textContent = 'تم النسخ! ✓';
+      setTimeout(() => { btn.textContent = 'نسخ الإيميل'; }, 1800);
+    }
+
+    // Casio Calculator Logic
+    let expression = '';
+    const exprEl = document.getElementById('calc-expr');
+    const resEl = document.getElementById('calc-res');
+
+    function degToRad(deg) {
+      return deg * (Math.PI / 180);
+    }
+
+    function formatDisplay(str) {
+      return str
+        .replace(/Math\.sin\(degToRad\(/g, 'sin(')
+        .replace(/Math\.cos\(degToRad\(/g, 'cos(')
+        .replace(/Math\.tan\(degToRad\(/g, 'tan(')
+        .replace(/Math\.sqrt\(/g, '√(')
+        .replace(/Math\.log10\(/g, 'log(')
+        .replace(/Math\.PI/g, 'π')
+        .replace(/\*\*/g, '^')
+        .replace(/\*/g, '×')
+        .replace(/\//g, '÷');
+    }
+
+    function appendCalc(val) {
+      expression += val;
+      exprEl.textContent = formatDisplay(expression);
+    }
+
+    function delCalc() {
+      if (expression.endsWith('Math.sin(degToRad(')) {
+        expression = expression.slice(0, -18);
+      } else if (expression.endsWith('Math.cos(degToRad(')) {
+        expression = expression.slice(0, -18);
+      } else if (expression.endsWith('Math.tan(degToRad(')) {
+        expression = expression.slice(0, -18);
+      } else if (expression.endsWith('Math.sqrt(')) {
+        expression = expression.slice(0, -10);
+      } else if (expression.endsWith('Math.log10(')) {
+        expression = expression.slice(0, -11);
+      } else if (expression.endsWith('Math.PI')) {
+        expression = expression.slice(0, -7);
+      } else {
+        expression = expression.slice(0, -1);
+      }
+      exprEl.textContent = formatDisplay(expression);
+    }
+
+    function clearCalc() {
+      expression = '';
+      exprEl.textContent = '';
+      resEl.textContent = '0';
+    }
+
+    function calculate() {
+      try {
+        if (!expression) return;
+        // Auto close missing parentheses
+        const openCount = (expression.match(/\(/g) || []).length;
+        const closeCount = (expression.match(/\)/g) || []).length;
+        let evalExpr = expression + ')'.repeat(Math.max(0, openCount - closeCount));
+        
+        let result = Function('"use strict";return (' + evalExpr + ')')();
+        if (typeof result === 'number' && !Number.isInteger(result)) {
+          result = parseFloat(result.toFixed(8));
+        }
+        resEl.textContent = result;
+      } catch (e) {
+        resEl.textContent = 'Syntax ERROR';
+      }
+    }
+  </script>
+</body>
+</html>
 
