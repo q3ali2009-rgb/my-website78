@@ -7,33 +7,33 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #090d16;
-      --card: #141b2d;
-      --cyan: #22d3ee;
-      --purple: #8b5cf6;
-      --text: #f8fafc;
+      --bg: #070c14;
+      --card: #101929;
+      --emerald: #10b981;
+      --electric: #38bdf8;
+      --gold: #eab308;
+      --text: #f1f5f9;
       --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.22);
+      --border: rgba(56, 189, 248, 0.22);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: 'Cairo', sans-serif; }
     body {
       background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 105px;
       background-image:
-        radial-gradient(circle at 12% 10%, rgba(34,211,238,0.14), transparent 36%),
-        radial-gradient(circle at 88% 82%, rgba(139,92,246,0.18), transparent 42%);
+        radial-gradient(circle at 15% 12%, rgba(16, 185, 129, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 78%, rgba(56, 189, 248, 0.16), transparent 42%);
     }
     .app { max-width: 480px; margin: 0 auto; padding: 16px; }
 
     /* Header */
     .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
     .brand-title {
-      font-size: 14px; font-weight: 800; color: #e2e8f0; background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(34,211,238,0.4); padding: 6px 12px; border-radius: 999px; direction: ltr;
+      font-size: 14px; font-weight: 800; color: #e2e8f0; background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.45); padding: 6px 12px; border-radius: 999px; direction: ltr;
     }
     .logo {
       font-size: 22px; font-weight: 900; letter-spacing: 2px;
-      background: linear-gradient(90deg, #fff, #22d3ee, #a78bfa);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background: linear-gradient(90deg, #f8fafc, #38bdf8, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
 
     /* Story */
@@ -41,31 +41,31 @@
     .story { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
     .story-ring {
       width: 68px; height: 68px; border-radius: 50%; padding: 3px;
-      background: linear-gradient(45deg, #22d3ee, #8b5cf6, #ec4899);
-      box-shadow: 0 0 16px rgba(139,92,246,0.4);
+      background: linear-gradient(45deg, #10b981, #38bdf8, #eab308);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.35);
     }
     .story-in {
-      width: 100%; height: 100%; border-radius: 50%; background: #0f172a;
+      width: 100%; height: 100%; border-radius: 50%; background: #0b1322;
       display: flex; align-items: center; justify-content: center; font-size: 24px; border: 3px solid var(--bg);
     }
 
-    .sec-title { font-size: 17px; font-weight: 900; margin: 12px 0 10px; }
+    .sec-title { font-size: 17px; font-weight: 900; margin: 12px 0 10px; color: #e2e8f0; }
     .sug-card {
-      background: linear-gradient(135deg, #131d34, #24194d); border: 1px solid rgba(34,211,238,0.35);
-      border-right: 4px solid var(--cyan); border-radius: 16px; padding: 16px; cursor: pointer; margin-bottom: 20px;
+      background: linear-gradient(135deg, #0e1a2e, #0c2927); border: 1px solid rgba(56, 189, 248, 0.38);
+      border-right: 4px solid var(--emerald); border-radius: 16px; padding: 16px; cursor: pointer; margin-bottom: 20px;
     }
     .sug-card p { font-size: 12px; color: var(--muted); margin-top: 3px; }
 
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .calc-card {
-      background: linear-gradient(145deg, #5b21b6, #2e1065); border: 1px solid rgba(34,211,238,0.45);
+      background: linear-gradient(145deg, #0f2942, #091524); border: 1px solid rgba(56, 189, 248, 0.45);
       border-radius: 22px; padding: 20px 12px; text-align: center; cursor: pointer; min-height: 168px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      transition: transform 0.15s;
+      box-shadow: 0 12px 26px rgba(2, 132, 199, 0.22); transition: transform 0.15s;
     }
     .calc-card:active { transform: scale(0.95); }
     .calc-card .icon { font-size: 44px; margin-bottom: 8px; }
-    .calc-card span { font-size: 11px; color: #67e8f9; font-weight: 700; margin-top: 3px; }
+    .calc-card span { font-size: 11px; color: #34d399; font-weight: 700; margin-top: 3px; }
     .empty-card { border: 1.5px dashed rgba(148,163,184,0.18); border-radius: 22px; min-height: 168px; background: rgba(255,255,255,0.02); }
 
     /* Views */
@@ -76,21 +76,15 @@
       padding: 8px 14px; border-radius: 10px; font-weight: 700; cursor: pointer; margin-bottom: 14px;
     }
 
-    /* ============ CASIO fx-991ES PLUS 2nd Edition (مطابقة للصورة) ============ */
+    /* CASIO fx-991ES PLUS 2nd Edition */
     .casio-body {
       background: linear-gradient(180deg, #1b1d22 0%, #111317 100%);
-      border: 3px solid #2b2f38;
-      border-radius: 28px;
-      padding: 16px 14px 20px;
-      max-width: 360px;
-      margin: 0 auto;
-      direction: ltr;
+      border: 3px solid #2b2f38; border-radius: 28px; padding: 16px 14px 20px;
+      max-width: 360px; margin: 0 auto; direction: ltr;
       box-shadow: 0 24px 50px rgba(0,0,0,0.85), inset 0 2px 3px rgba(255,255,255,0.12);
       font-family: Arial, sans-serif;
     }
-    .casio-header {
-      display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;
-    }
+    .casio-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
     .casio-brand { font-size: 20px; font-weight: 900; letter-spacing: 1.5px; color: #f8fafc; line-height: 1; }
     .casio-model { font-size: 11px; font-weight: 700; color: #e2e8f0; margin-top: 2px; }
     .casio-vpam { font-size: 8px; color: #94a3b8; font-style: italic; letter-spacing: 0.4px; }
@@ -100,28 +94,15 @@
       border: 1.5px solid #475569; border-radius: 4px; margin-bottom: 3px;
     }
     .edition { font-size: 8px; color: #cbd5e1; font-weight: 700; }
-
     .casio-lcd {
-      background: #c7d1be;
-      color: #111827;
-      border: 5px solid #050608;
-      border-radius: 8px;
-      padding: 8px 10px;
-      margin-bottom: 14px;
-      min-height: 86px;
-      display: flex; flex-direction: column; justify-content: space-between;
-      font-family: 'Courier New', monospace;
-      box-shadow: inset 0 3px 8px rgba(0,0,0,0.28);
+      background: #c7d1be; color: #111827; border: 5px solid #050608; border-radius: 8px;
+      padding: 8px 10px; margin-bottom: 14px; min-height: 86px; display: flex; flex-direction: column; justify-content: space-between;
+      font-family: 'Courier New', monospace; box-shadow: inset 0 3px 8px rgba(0,0,0,0.28);
     }
     .lcd-status { display: flex; justify-content: space-between; font-size: 9px; font-weight: 900; opacity: 0.85; }
     .lcd-expr { font-size: 15px; font-weight: 700; min-height: 22px; word-break: break-all; }
     .lcd-res { font-size: 23px; font-weight: 900; text-align: right; word-break: break-all; }
-
-    /* Top control + Replay D-pad */
-    .top-ctrl {
-      display: grid; grid-template-columns: 1fr 1fr 1.6fr 1fr 1fr;
-      align-items: center; gap: 6px; margin-bottom: 10px;
-    }
+    .top-ctrl { display: grid; grid-template-columns: 1fr 1fr 1.6fr 1fr 1fr; align-items: center; gap: 6px; margin-bottom: 10px; }
     .round-btn {
       width: 28px; height: 28px; border-radius: 50%; border: none; margin: 0 auto;
       background: #8a929e; color: #0f172a; font-size: 8px; font-weight: 900; cursor: pointer;
@@ -131,28 +112,20 @@
     .round-lbl { font-size: 7px; text-align: center; color: #cbd5e1; margin-bottom: 2px; font-weight: 700; }
     .replay-pad {
       width: 72px; height: 52px; margin: 0 auto; border-radius: 50%;
-      background: linear-gradient(145deg, #a8b0bc, #6b7280);
-      border: 2px solid #374151; position: relative;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 7px; font-weight: 900; color: #1f2937;
+      background: linear-gradient(145deg, #a8b0bc, #6b7280); border: 2px solid #374151;
+      display: flex; align-items: center; justify-content: center; font-size: 7px; font-weight: 900; color: #1f2937;
       box-shadow: 0 3px 0 #1f2937; cursor: pointer;
     }
-
-    /* Sci keys (6 cols) */
     .sci-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-bottom: 7px; }
     .s-btn {
-      background: #1f232b; color: #f8fafc; border: 1px solid #3a3f4a;
-      border-radius: 5px; padding: 6px 1px; font-size: 10px; font-weight: 700;
-      cursor: pointer; box-shadow: 0 2px 0 #090a0d;
+      background: #1f232b; color: #f8fafc; border: 1px solid #3a3f4a; border-radius: 5px;
+      padding: 6px 1px; font-size: 10px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 0 #090a0d;
     }
     .s-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #090a0d; }
-
-    /* Main keypad (5 cols) */
     .main-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 7px; }
     .m-btn {
-      background: #6c737f; color: #ffffff; border: none;
-      border-radius: 6px; padding: 10px 2px; font-size: 15px; font-weight: 700;
-      cursor: pointer; box-shadow: 0 3px 0 #262930;
+      background: #6c737f; color: #ffffff; border: none; border-radius: 6px;
+      padding: 10px 2px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 3px 0 #262930;
     }
     .m-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #262930; }
     .m-btn.green { background: #8dc63f; color: #0f172a; font-size: 13px; font-weight: 900; box-shadow: 0 3px 0 #4d721f; }
@@ -160,39 +133,40 @@
     .m-btn.sm { font-size: 12px; }
 
     /* Panels & Profile */
-    .panel { background: var(--card); border: 1px solid rgba(34,211,238,0.3); border-radius: 20px; padding: 18px; margin-bottom: 14px; }
-    .inp { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: #090d16; color: #fff; margin: 8px 0 10px; font-size: 14px; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 18px; margin-bottom: 14px; }
+    .inp { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: #070c14; color: #fff; margin: 8px 0 10px; font-size: 14px; }
     .act { width: 100%; padding: 11px; border-radius: 12px; border: none; font-weight: 800; font-size: 14px; cursor: pointer; margin-bottom: 8px; }
-    .act.google { background: #fff; color: #0f172a; display: flex; align-items: center; justify-content: center; gap: 8px; }
-    .act.cyan { background: linear-gradient(90deg, #06b6d4, #8b5cf6); color: #fff; }
+    .act.emerald { background: linear-gradient(90deg, #10b981, #0284c7); color: #fff; }
     .act.dark { background: rgba(255,255,255,0.08); color: #fff; }
 
     .note-row {
-      background: #0b1120; border: 1px solid var(--border); border-radius: 10px;
+      background: #09111f; border: 1px solid var(--border); border-radius: 10px;
       padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; margin-top: 6px;
     }
     .note-row button { background: #e11d48; color: #fff; border: none; border-radius: 6px; padding: 3px 8px; cursor: pointer; }
 
-    .footer-mail {
-      text-align: center; font-size: 12px; color: var(--muted); margin-top: 22px;
-      padding: 10px; border-top: 1px solid rgba(148,163,184,0.12);
+    .site-footer {
+      text-align: center; font-size: 12px; color: var(--muted); margin-top: 24px;
+      padding: 14px 10px; border-top: 1px solid rgba(148, 163, 184, 0.14);
     }
-    .footer-mail a { color: #38bdf8; text-decoration: none; font-weight: 700; direction: ltr; display: inline-block; }
+    .footer-mail { margin-bottom: 6px; }
+    .footer-mail a { color: var(--electric); text-decoration: none; font-weight: 700; direction: ltr; display: inline-block; }
+    .footer-rights { color: #cbd5e1; font-weight: 700; }
 
     /* Modal */
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; z-index: 999; padding: 20px; }
     .modal.show { display: flex; }
-    .modal-box { background: var(--card); border: 1px solid var(--cyan); border-radius: 20px; padding: 22px; width: 100%; max-width: 340px; text-align: center; }
-    .email { background: #090d16; color: #38bdf8; border: 1px solid var(--cyan); padding: 10px; border-radius: 10px; margin: 12px 0; direction: ltr; font-weight: 700; }
+    .modal-box { background: var(--card); border: 1px solid var(--emerald); border-radius: 20px; padding: 22px; width: 100%; max-width: 340px; text-align: center; }
+    .email { background: #070c14; color: var(--electric); border: 1px solid var(--emerald); padding: 10px; border-radius: 10px; margin: 12px 0; direction: ltr; font-weight: 700; }
 
     /* Bottom Nav */
     .nav {
       position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px;
-      background: rgba(11,15,25,0.95); border-top: 1px solid var(--border);
+      background: rgba(7, 12, 20, 0.96); border-top: 1px solid var(--border);
       display: flex; justify-content: space-between; padding: 12px 44px; z-index: 100;
     }
     .nav button { background: none; border: none; color: var(--muted); font-size: 24px; cursor: pointer; }
-    .nav button.active { color: var(--cyan); }
+    .nav button.active { color: var(--emerald); }
   </style>
 </head>
 <body>
@@ -228,8 +202,9 @@
         <div class="empty-card"></div>
       </div>
 
-      <div class="footer-mail">
-        للتواصل: <a href="mailto:beestingwow@gmail.com">beestingwow@gmail.com</a>
+      <div class="site-footer">
+        <div class="footer-mail"><a href="mailto:beestingwow@gmail.com">beestingwow@gmail.com</a></div>
+        <div class="footer-rights">جميع الحقوق مو محفوظة</div>
       </div>
     </div>
 
@@ -239,7 +214,7 @@
       <div class="panel" style="min-height:55vh;"></div>
     </div>
 
-    <!-- محاكي كاسيو FX-991ES PLUS (نفس ترتيب الصورة) -->
+    <!-- محاكي كاسيو FX-991ES PLUS -->
     <div id="v-calc" class="view">
       <button class="back-btn" onclick="go('v-home')">← رجوع للرئيسية</button>
       <div id="casio-mount"></div>
@@ -251,12 +226,9 @@
 
       <div class="panel">
         <h3 id="welcome">أهلاً يا زائر</h3>
-        <p id="g-status" style="font-size:12px;color:var(--muted);margin:4px 0 12px;">اضغط تسجيل الدخول بحساب قوقل للانتقال لصفحة قوقل الرسمية</p>
-        <button class="act google" onclick="googleOAuthRedirect()">
-          <span>G</span>
-          <span>تسجيل الدخول عبر قوقل</span>
-        </button>
-        <button class="act cyan" onclick="downloadPC()">تنزيل الآلة الحاسبة للكمبيوتر (PC)</button>
+        <input id="g-name" class="inp" type="text" placeholder="اكتب اسمك..." />
+        <button class="act dark" onclick="saveName()">حفظ الاسم</button>
+        <button class="act emerald" onclick="downloadPC()">تنزيل الآلة الحاسبة للكمبيوتر (PC)</button>
       </div>
 
       <div class="panel">
@@ -266,8 +238,9 @@
         <div id="n-list"></div>
       </div>
 
-      <div class="footer-mail">
-        للتواصل والدعم: <a href="mailto:beestingwow@gmail.com">beestingwow@gmail.com</a>
+      <div class="site-footer">
+        <div class="footer-mail"><a href="mailto:beestingwow@gmail.com">beestingwow@gmail.com</a></div>
+        <div class="footer-rights">جميع الحقوق مو محفوظة</div>
       </div>
     </div>
 
@@ -278,7 +251,7 @@
     <div class="modal-box" onclick="event.stopPropagation()">
       <h3>اكتب اقتراحك</h3>
       <div class="email">beestingwow@gmail.com</div>
-      <button class="act cyan" onclick="copyMail()">نسخ الإيميل</button>
+      <button class="act emerald" onclick="copyMail()">نسخ الإيميل</button>
       <a href="mailto:beestingwow@gmail.com" style="text-decoration:none;display:block;">
         <button class="act dark">فتح تطبيق البريد</button>
       </a>
@@ -293,50 +266,6 @@
   </div>
 
   <script>
-    // ====== 1) إعداد تسجيل الدخول الحقيقي عبر قوقل ======
-    // ضع Client ID الخاص بك من Google Cloud هنا ليحولك مباشرة لصفحة قوقل
-    var GOOGLE_CLIENT_ID = '';
-
-    function googleOAuthRedirect() {
-      if (!GOOGLE_CLIENT_ID) {
-        alert('لتفعيل التحويل لصفحة قوقل الرسمية، ضع GOOGLE_CLIENT_ID الخاص بموقعك في السطر الأول داخل الكود.');
-        return;
-      }
-      var redirectUri = window.location.origin + window.location.pathname;
-      var authUrl = 'https://accounts.google.com/o/oauth2/v2/auth'
-        + '?client_id=' + encodeURIComponent(GOOGLE_CLIENT_ID)
-        + '&redirect_uri=' + encodeURIComponent(redirectUri)
-        + '&response_type=token'
-        + '&scope=' + encodeURIComponent('openid profile email')
-        + '&prompt=select_account';
-      window.location.href = authUrl;
-    }
-
-    // استقبال بيانات قوقل بعد العودة من صفحة قوقل
-    function handleGoogleCallback() {
-      var hash = window.location.hash;
-      if (!hash || hash.indexOf('access_token=') === -1) return;
-      var params = new URLSearchParams(hash.substring(1));
-      var token = params.get('access_token');
-      if (!token) return;
-      fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
-        headers: { Authorization: 'Bearer ' + token }
-      })
-      .then(function(r){ return r.json(); })
-      .then(function(user){
-        if (user && (user.name || user.email)) {
-          var name = user.name || user.email;
-          try { localStorage.setItem('u_name', name); } catch (e) {}
-          document.getElementById('welcome').textContent = 'أهلاً يا ' + name;
-          document.getElementById('g-status').textContent = 'تم تسجيل الدخول بحساب قوقل: ' + (user.email || '');
-          history.replaceState(null, '', window.location.pathname + window.location.search);
-          go('v-profile');
-        }
-      })
-      .catch(function(){});
-    }
-
-    // ====== 2) التنقل والنوافذ ======
     function go(id) {
       document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
       document.getElementById(id).classList.add('active');
@@ -353,7 +282,13 @@
       alert('تم نسخ الإيميل: beestingwow@gmail.com');
     }
 
-    // ====== 3) الملاحظات ======
+    function saveName() {
+      var val = document.getElementById('g-name').value.trim();
+      if (!val) return;
+      try { localStorage.setItem('u_name', val); } catch (e) {}
+      document.getElementById('welcome').textContent = 'أهلاً يا ' + val;
+    }
+
     function loadNotes() {
       try { return JSON.parse(localStorage.getItem('u_notes') || '[]'); } catch (e) { return []; }
     }
@@ -378,7 +313,6 @@
       var arr = loadNotes(); arr.splice(i, 1); saveNotes(arr); renderNotes();
     }
 
-    // ====== 4) بناء آلة كاسيو fx-991ES PLUS 2nd edition ======
     var CASIO_HTML = ''
       + '<div class="casio-body">'
       + '  <div class="casio-header">'
@@ -516,10 +450,9 @@
       } catch (e) { document.getElementById('res').textContent = 'Syntax ERROR'; }
     }
 
-    // ====== 5) تنزيل نفس الآلة للكمبيوتر (نفس التصميم والأزرار) ======
     function downloadPC() {
       var pcCss = document.querySelector('style').innerHTML;
-      var pcFile = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>CASIO fx-991ES PLUS 2nd edition</title><style>body{background:#090d16;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;padding:16px;}' + pcCss + '</style></head><body>' + CASIO_HTML + '<script>'
+      var pcFile = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>CASIO fx-991ES PLUS 2nd edition</title><style>body{background:#070c14;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;padding:16px;}' + pcCss + '</style></head><body>' + CASIO_HTML + '<script>'
         + 'var expr="",lastAns=0,memVal=0,isShift=false,isAlpha=false,isDeg=true,modeI=0,showSci=false,modes=["COMP","SCI","FIX2"];'
         + stat.toString() + tShift.toString() + tAlpha.toString() + cMode.toString() + toggleSD.toString() + memPlus.toString()
         + addToken.toString() + sci.toString() + del.toString() + clr.toString() + fact.toString() + toRad.toString() + toDeg.toString()
@@ -533,11 +466,9 @@
       setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
     }
 
-    // Init
     try { var sn = localStorage.getItem('u_name'); if (sn) document.getElementById('welcome').textContent = 'أهلاً يا ' + sn; } catch (e) {}
     renderNotes();
     stat();
-    handleGoogleCallback();
   </script>
 </body>
 </html>
